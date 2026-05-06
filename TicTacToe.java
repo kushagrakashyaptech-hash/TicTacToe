@@ -1,64 +1,38 @@
-import java.util.Random;
-
 /**
  * TicTacToe
- * UC7 allows the computer to make a random valid move
- * by reusing slot conversion and validation logic.
+ * UC8 controls the continuous game loop and alternates
+ * turns until the game ends.
  */
 public class TicTacToe {
 
-    static char[][] board = {
-            {'-', '-', '-'},
-            {'-', '-', '-'},
-            {'-', '-', '-'}
-    };
-
-    static char computerSymbol = 'O';
+    static boolean isHumanTurn = true;
+    static boolean gameOver = false;
 
     /**
      * Entry point of the program.
-     * Triggers the computer move.
+     * Demonstrates the structure
+     * of a continuous game loop.
      */
     public static void main(String[] args) {
 
-        computerMove();
+        while (!gameOver) {
 
-        // Print updated board
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
+            if (isHumanTurn) {
+
+                System.out.println("Human player's turn");
+
+            } else {
+
+                System.out.println("Computer player's turn");
             }
-            System.out.println();
+
+            // Dummy condition to stop loop
+            gameOver = true;
+
+            // Switch turns
+            isHumanTurn = !isHumanTurn;
         }
-    }
 
-    /**
-     * Generates random slot values until a valid move is found,
-     * then places the computer symbol on the board.
-     */
-    static void computerMove() {
-
-        Random random = new Random();
-
-        while (true) {
-
-            // Generate random slot from 1 to 9
-            int slot = random.nextInt(9) + 1;
-
-            // Convert slot to row and column
-            int row = (slot - 1) / 3;
-            int col = (slot - 1) % 3;
-
-            // Check if position is empty
-            if (board[row][col] == '-') {
-
-                // Place computer symbol
-                board[row][col] = computerSymbol;
-
-                System.out.println("Computer placed O at slot " + slot);
-
-                break;
-            }
-        }
+        System.out.println("Game Over");
     }
 }
