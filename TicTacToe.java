@@ -1,7 +1,7 @@
 /**
  * TicTacToe
- * UC9 checks whether a player has won by examining
- * rows, columns, and diagonals.
+ * UC10 checks whether the game has ended in a draw
+ * by ensuring no empty cells remain on the board.
  */
 public class TicTacToe {
 
@@ -9,65 +9,32 @@ public class TicTacToe {
 
     /**
      * Entry point of the program.
-     * Tests the win-check logic.
+     * Tests draw detection logic.
      */
     public static void main(String[] args) {
 
-        // Sample winning row
-        board[0][0] = 'X';
-        board[0][1] = 'X';
-        board[0][2] = 'X';
-
-        System.out.println(hasWon('X'));
+        System.out.println(isDraw());
     }
 
     /**
-     * Checks all possible winning patterns
-     * for the given symbol.
+     * Traverses the board to check
+     * for any remaining empty cells.
      *
-     * Input: Player symbol
-     * Output: true if win detected
+     * Output: true if draw, false otherwise.
      */
-    static boolean hasWon(char symbol) {
+    static boolean isDraw() {
 
-        // Check rows
-        for (int i = 0; i < 3; i++) {
+        for (int r = 0; r < 3; r++) {
 
-            if (board[i][0] == symbol &&
-                board[i][1] == symbol &&
-                board[i][2] == symbol) {
+            for (int c = 0; c < 3; c++) {
 
-                return true;
+                if (board[r][c] == '\0') {
+
+                    return false;
+                }
             }
         }
 
-        // Check columns
-        for (int i = 0; i < 3; i++) {
-
-            if (board[0][i] == symbol &&
-                board[1][i] == symbol &&
-                board[2][i] == symbol) {
-
-                return true;
-            }
-        }
-
-        // Check main diagonal
-        if (board[0][0] == symbol &&
-            board[1][1] == symbol &&
-            board[2][2] == symbol) {
-
-            return true;
-        }
-
-        // Check opposite diagonal
-        if (board[0][2] == symbol &&
-            board[1][1] == symbol &&
-            board[2][0] == symbol) {
-
-            return true;
-        }
-
-        return false;
+        return true;
     }
 }
